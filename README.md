@@ -56,7 +56,7 @@ The MCP server has powerful Neon management and SQL capabilities. Use it only fo
 
 ### Docker Compose
 
-From the repository root, ensure `services/api/.env` contains the Neon `DATABASE_URL` and `DIRECT_URL`, then build and start the API and Redis:
+From the repository root, ensure `.env` contains the Neon `DATABASE_URL` and `DIRECT_URL`, then build and start the API and Redis:
 
 ```bash
 docker compose build api
