@@ -31,6 +31,40 @@
 $ npm install
 ```
 
+## Neon / PostgreSQL
+
+Copy `.env.example` to `.env` and replace the placeholders with the connection strings from your Neon project. Use Neon’s pooled URL for `DATABASE_URL` (application runtime) and the direct, unpooled URL for `DIRECT_URL` (Prisma migrations). Then generate the Prisma client and create/apply migrations as your schema evolves:
+
+```bash
+cp .env.example .env
+npm run prisma:generate
+npm run db:migrate -- --name init
+```
+
+For production, apply committed migrations with `npm run db:deploy`. Keep `.env` out of version control; the application connects to Neon during Nest startup.
+
+### Neon MCP in Zed
+
+The project Zed settings start Docker Hub’s `mcp/neon` server for Neon account/database management. This is an MCP tool server, not the PostgreSQL server used by Prisma. Provide a Neon API key to the Zed process without committing it, then open the project in Zed:
+
+```bash
+export NEON_API_KEY="your-neon-api-key"
+zed .
+```
+
+The MCP server has powerful Neon management and SQL capabilities. Use it only for trusted local development and review write operations before approving them.
+
+### Docker Compose
+
+From the repository root, ensure `services/api/.env` contains the Neon `DATABASE_URL` and `DIRECT_URL`, then build and start the API and Redis:
+
+```bash
+docker compose build api
+docker compose up -d api redis
+```
+
+When migrations are present, apply them with `docker compose run --rm api npm run db:deploy` before starting or updating the API. PostgreSQL is hosted by Neon, so Compose does not start a local PostgreSQL container.
+
 ## Compile and run the project
 
 ```bash
