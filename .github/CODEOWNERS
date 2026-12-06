@@ -1,0 +1,34 @@
+# Replace each placeholder with the appropriate GitHub username(s), then uncomment the entries.
+
+# Robel — core NestJS modules and Prisma
+# /services/api/src/modules/auth/ @github-username
+# /services/api/src/modules/users/ @github-username
+# /services/api/src/modules/patients/ @github-username
+# /services/api/src/modules/therapists/ @github-username
+# /services/api/src/modules/workspaces/ @github-username
+# /services/api/src/modules/journals/ @github-username
+# /services/api/src/modules/exercises/ @github-username
+# /services/api/src/modules/questionnaires/ @github-username
+# /services/api/src/modules/check-ins/ @github-username
+# /services/api/src/modules/consent/ @github-username
+# /services/api/src/modules/admin/ @github-username
+# /services/api/prisma/ @github-username
+
+# Tsion — chat, appointments, sessions, notifications, jobs and integrations
+# /services/api/src/modules/chat/ @github-username
+# /services/api/src/modules/appointments/ @github-username
+# /services/api/src/modules/therapy-sessions/ @github-username
+# /services/api/src/modules/notifications/ @github-username
+# /services/api/src/jobs/ @github-username
+# /services/api/src/integrations/livekit/ @github-username
+# /services/api/src/integrations/firebase/ @github-username
+
+# Efrata — voice service
+# /services/voice/ @github-username
+
+# Gelila — AI service
+# /services/ai/ @github-username
+
+# Shared: Robel and Tsion for deployment; each service owner for their own service CI.
+# /infra/ @github-username
+# /.github/workflows/ @github-username
