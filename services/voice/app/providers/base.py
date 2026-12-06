@@ -1,0 +1,1 @@
+"""Defines speech provider interfaces."""

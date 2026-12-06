@@ -1,0 +1,1 @@
+"""Defines service error handling."""
