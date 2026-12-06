@@ -74,4 +74,6 @@ jobs:
 
       - name: Run end-to-end tests
         working-directory: services/api
+        env:
+          JWT_SECRET: test-only-jwt-secret-not-for-production-123456
         run: npm run test:e2e -- --runInBand
