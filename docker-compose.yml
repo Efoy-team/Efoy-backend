@@ -1,12 +1,12 @@
 services:
   api:
     build:
-      context: .
+      context: ./services/api
       dockerfile: Dockerfile
     container_name: efoy-api
     restart: unless-stopped
     env_file:
-      - ./.env
+      - ./services/api/.env
     environment:
       NODE_ENV: production
       PORT: 3000

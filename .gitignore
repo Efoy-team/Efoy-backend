@@ -4,7 +4,14 @@ node_modules
 .env.*
 !.env.example
 
-/dist
-/coverage
-/generated/prisma
+dist
+coverage
+generated/prisma
 *.tsbuildinfo
+__pycache__
+.venv
+*.pem
+*.key
+*.crt
+*.dump
+*.sql.gz

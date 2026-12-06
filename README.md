@@ -25,23 +25,39 @@
 
 [Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
 
-## Project setup
+## Repository layout
+
+- `services/api/` contains the NestJS application, Prisma schema and migrations, tests, Dockerfile, and app configuration.
+- `services/voice/` and `services/ai/` are placeholders for future Python services.
+- `docs/` contains project documentation; `infra/` contains deployment configuration; `.github/` contains repository templates and ownership guidance.
+- `docker-compose.yml`, `README.md`, `.gitignore`, and `.gitattributes` remain at the repository root.
+
+See the [backend architecture document](docs/architecture/backend-architecture.md).
+
+## Quick start
+
+From the repository root:
 
 ```bash
-$ npm install
+cd services/api
+npm install
+cp .env.example .env
+npm run start:dev
+npm test
 ```
 
 ## Neon / PostgreSQL
 
-Copy `.env.example` to `.env` and replace the placeholders with the connection strings from your Neon project. Use Neon’s pooled URL for `DATABASE_URL` (application runtime) and the direct, unpooled URL for `DIRECT_URL` (Prisma migrations). Then generate the Prisma client and create/apply migrations as your schema evolves:
+From the repository root, copy `services/api/.env.example` to `services/api/.env` and replace the placeholders with the connection strings from your Neon project. Use Neon’s pooled URL for `DATABASE_URL` (application runtime) and the direct, unpooled URL for `DIRECT_URL` (Prisma migrations). Then generate the Prisma client and create/apply migrations as your schema evolves:
 
 ```bash
+cd services/api
 cp .env.example .env
 npm run prisma:generate
 npm run db:migrate -- --name init
 ```
 
-For production, apply committed migrations with `npm run db:deploy`. Keep `.env` out of version control; the application connects to Neon during Nest startup.
+From `services/api/`, apply committed migrations in production with `npm run db:deploy`. Keep `.env` out of version control; the application connects to Neon during Nest startup.
 
 ### Neon MCP in Zed
 
@@ -56,7 +72,7 @@ The MCP server has powerful Neon management and SQL capabilities. Use it only fo
 
 ### Docker Compose
 
-From the repository root, ensure `.env` contains the Neon `DATABASE_URL` and `DIRECT_URL`, then build and start the API and Redis:
+From the repository root, ensure `services/api/.env` contains the Neon `DATABASE_URL` and `DIRECT_URL`, then build and start the API and Redis:
 
 ```bash
 docker compose build api
@@ -67,28 +83,36 @@ When migrations are present, apply them with `docker compose run --rm api npm ru
 
 ## Compile and run the project
 
+From the repository root, change to `services/api/` before running the app scripts:
+
 ```bash
+cd services/api
+
 # development
-$ npm run start
+npm run start
 
 # watch mode
-$ npm run start:dev
+npm run start:dev
 
 # production mode
-$ npm run start:prod
+npm run start:prod
 ```
 
-## Run tests
+## Tests
+
+Run unit tests with `npm test`, not a bare `npx jest`.
 
 ```bash
+cd services/api
+
 # unit tests
-$ npm run test
+npm test
 
 # e2e tests
-$ npm run test:e2e
+npm run test:e2e
 
 # test coverage
-$ npm run test:cov
+npm run test:cov
 ```
 
 ## Deployment
@@ -122,10 +146,11 @@ In production applications, observability is essential for understanding how you
 This project is already instrumented. To connect it, run this and approve the code it prints at [observe.nestjs.com/link](https://observe.nestjs.com/link) - signing up for free if you have no account:
 
 ```bash
-$ npx @nestjs/observe link
+cd services/api
+npx @nestjs/observe link
 ```
 
-It writes the app key and secret into `.env` and makes every `nest start` script (`start`, `start:dev`, `start:debug`) load it. In production, set `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment instead.
+It writes the app key and secret into `services/api/.env` and makes every `nest start` script (`start`, `start:dev`, `start:debug`) load it. In production, set `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment instead.
 
 Or do it by hand: create an application and an API key at [observe.nestjs.com](https://observe.nestjs.com), and set the pair as `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment the app runs in.
 
