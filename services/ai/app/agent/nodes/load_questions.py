@@ -1,0 +1,1 @@
+"""Loads journal questions."""

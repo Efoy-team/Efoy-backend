@@ -1,0 +1,1 @@
+"""Loads AI service settings."""

@@ -1,0 +1,1 @@
+"""Generates a journal entry."""

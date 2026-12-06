@@ -1,0 +1,1 @@
+"""Ends an agent session."""

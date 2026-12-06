@@ -1,0 +1,1 @@
+"""Defines the progress summary schema."""

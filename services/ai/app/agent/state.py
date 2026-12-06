@@ -1,0 +1,1 @@
+"""Defines conversation state."""

@@ -1,0 +1,1 @@
+"""Defines validated safety schemas."""

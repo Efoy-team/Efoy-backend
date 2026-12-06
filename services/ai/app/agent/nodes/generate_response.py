@@ -1,0 +1,1 @@
+"""Generates an agent response."""
